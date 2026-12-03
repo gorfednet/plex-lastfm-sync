@@ -31,6 +31,8 @@ export function findSecrets(files, read = (f) => readFileSync(f, 'utf8')) {
     let text;
     try { text = read(f); } catch { continue; }
     text = text.replace(/@[0-9a-f]{40}\b/g, '@PINNED'); // commit SHAs that pin CI actions
+    // The AI credit ledger names the commit it was built at, and `verify` needs the full 40 characters.
+    if (f === 'docs/ai-use/credits.json') text = text.replace(/^(\s*"head": ")[0-9a-f]{40}(",?)$/m, '$1HEAD$2');
     for (const [re, what] of PATTERNS) if (re.test(text)) hits.push(`${f}: ${what}`);
   }
   return hits;
@@ -47,6 +49,13 @@ test('the secret scan catches each pattern (near-miss negatives pass)', () => {
   for (const b of bad) assert.ok(findSecrets(['f'], () => b).length >= 1, b);
   const fine = ['{"apiKey": "test-api-key-0001"}', '{"apiKey": ""}', 'abcdef0123', 'X-Plex-Token header', '{"apiKey": "REPLACE_ME_PLEASE"}'];
   for (const g of fine) assert.deepEqual(findSecrets(['f'], () => g), [], g);
+});
+
+test('the credit ledger may carry its head SHA and nothing else hex-shaped', () => {
+  const sha = 'a'.repeat(40);
+  assert.deepEqual(findSecrets(['docs/ai-use/credits.json'], () => `{\n  "head": "${sha}",\n}`), []);
+  assert.equal(findSecrets(['docs/ai-use/credits.json'], () => `{\n  "head": "${sha}",\n  "x": "${sha}"\n}`).length, 1);
+  assert.equal(findSecrets(['other.json'], () => `{\n  "head": "${sha}"\n}`).length, 1);
 });
 
 // A payload captured from a live server carries the home IP, the account name and avatar, and the real server ID.
