@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: gorfednet/.github
-          ref: refs/tags/kit-v0.97.1
+          ref: refs/tags/kit-v0.98.0
           path: .kit
           sparse-checkout: templates/verification-kit
           persist-credentials: false
