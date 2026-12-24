@@ -8,3 +8,4 @@ reports/
 *.log
 .DS_Store
 *.tmp
+.kit/

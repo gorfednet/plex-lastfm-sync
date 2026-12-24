@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
+      # Both Node versions report, so one failure doesn't cancel the other.
+      fail-fast: false
       matrix:
         node: ['22', '24']
     steps:

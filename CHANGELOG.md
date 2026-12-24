@@ -6,7 +6,10 @@ Every release of plex-lastfm-sync is listed here, newest first. The format follo
 
 ### Changed
 
-- CI runs the tests through the test runner of the [gorfednet/.github](https://github.com/gorfednet/.github) verification kit, at tag `kit-v0.97.1`. A failing hook or `describe` block now fails the build, and at least 84 tests must pass with none skipped (row 1.699). `npm test` is unchanged.
+- CI runs the tests with the test runner from the [gorfednet/.github](https://github.com/gorfednet/.github) verification kit, at tag `kit-v0.97.1`
+- A failing hook or `describe` block now fails the build
+- At least 84 tests must pass, with none skipped
+- `npm test` is unchanged
 
 ## 1.0.0 - 2026-11-20
 
