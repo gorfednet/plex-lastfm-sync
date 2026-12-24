@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
+      # Both Node versions report, so one failure doesn't cancel the other.
+      fail-fast: false
       matrix:
         node: ['22', '24']
     steps:
@@ -19,10 +21,15 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node }}
+      # The verification kit's test runner, which also fails on a failing hook or `describe`. A tag, not a SHA:
+      # test/secrets.test.js reads a bare 40-character hex string as a credential.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: gorfednet/.github
+          ref: refs/tags/kit-v0.97.1
+          path: .kit
+          sparse-checkout: templates/verification-kit
+          persist-credentials: false
+      # --min is the number of tests that pass today; none may be skipped or todo.
       - name: Test, and count what ran
-        run: |
-          set -o pipefail
-          node --test --test-reporter=tap test/*.test.js | tee "$RUNNER_TEMP/tap.txt"
-          n=$(sed -n 's/^# pass //p' "$RUNNER_TEMP/tap.txt")
-          echo "tests passed: $n"
-          test "${n:-0}" -ge 60
+        run: node .kit/templates/verification-kit/bin/run-node-tests.mjs --min 84 'test/*.test.js'

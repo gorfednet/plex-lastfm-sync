@@ -150,6 +150,8 @@ Bulk runs aren't part of the unit. Run them by hand, or schedule `backfill --yes
 npm test
 ```
 
+CI runs the same files with the test runner from the [gorfednet/.github](https://github.com/gorfednet/.github) verification kit. A failing hook or `describe` block fails the build. So does a skipped test, or fewer passing tests than expected.
+
 The suite runs a fake Plex and a fake Last.fm API as real HTTP servers on loopback. It never touches the network. The webhook fixture in `test/fixtures` is written to match Plex's documented `media.rate` payload.
 
 A captured payload holds your public IP address, account name, avatar link and server ID. Replace each with a fake value before it goes in the repository. A test fails if an identifying field isn't obviously fake.

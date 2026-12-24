@@ -2,6 +2,15 @@
 
 Every release of plex-lastfm-sync is listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Changed
+
+- CI runs the tests with the test runner from the [gorfednet/.github](https://github.com/gorfednet/.github) verification kit, at tag `kit-v0.97.1`
+- A failing hook or `describe` block now fails the build
+- At least 84 tests must pass, with none skipped
+- `npm test` is unchanged
+
 ## 1.0.0 - 2026-11-20
 
 The first release. It keeps Plex 5-star ratings and Last.fm loves in sync in both directions.
